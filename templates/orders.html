@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Pesanan</h1>
+{% if orders %}
+<table>
+  <tr><th>Kode</th><th>Pelanggan</th><th>Total</th><th>Status</th></tr>
+  {% for o in orders %}
+  <tr><td><a href="{{ url_for('order_detail', code=o.code) }}">{{ o.code }}</a></td>
+      <td>{{ o.customer }}</td><td>{{ o.total | rupiah }}</td><td>{{ o.status }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>Belum ada pesanan.</p>{% endif %}
+{% endblock %}
