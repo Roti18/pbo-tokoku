@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ order.code }} <small>{{ order.status }}</small></h1>
+<p>Pelanggan: {{ order.customer }} &middot; Bayar: {{ order.payment_method }} &middot; Kirim: {{ order.shipping_method }}</p>
+<table>
+  <tr><th>Item</th><th>Harga</th><th>Jumlah</th></tr>
+  {% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.price | rupiah }}</td><td>{{ i.qty }}</td></tr>{% endfor %}
+</table>
+<p>Subtotal {{ order.subtotal | rupiah }} + ongkir {{ order.shipping_fee | rupiah }} = <strong>{{ order.total | rupiah }}</strong></p>
+<h2>Jejak Observer</h2>
+<ul>{% for l in logs %}<li>{{ l.message }}</li>{% endfor %}</ul>
+{% endblock %}
