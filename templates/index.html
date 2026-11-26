@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Katalog</h1>
+<form method="post" action="{{ url_for('checkout') }}">
+  <table>
+    <tr><th>Produk</th><th>Harga</th><th>Stok</th><th>Jumlah</th></tr>
+    {% for p in products %}
+    <tr>
+      <td><label for="qty_{{ p.id }}">{{ p.name }}</label></td>
+      <td>{{ p.price | rupiah }}</td><td>{{ p.stock }}</td>
+      <td><input id="qty_{{ p.id }}" name="qty_{{ p.id }}" type="number" min="0" max="{{ p.stock }}" value="0"></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p><label for="customer">Nama pelanggan</label> <input id="customer" name="customer" required></p>
+  <p><label for="payment">Pembayaran</label>
+    <select id="payment" name="payment"><option value="card">Kartu</option><option value="transfer">Transfer</option></select></p>
+  <p><label for="shipping">Pengiriman</label>
+    <select id="shipping" name="shipping"><option value="regular">Reguler</option><option value="express">Ekspres</option></select></p>
+  <p class="note">Gratis ongkir Reguler untuk subtotal &ge; {{ config.free_shipping_threshold | rupiah }}</p>
+  <button>Pesan</button>
+</form>
+{% endblock %}
