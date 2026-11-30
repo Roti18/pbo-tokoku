@@ -1,15 +1,79 @@
-body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #f6f7f9; }
-header { background: #1f3a5f; padding: 12px 24px; }
-header a { color: #fff; text-decoration: none; margin-right: 16px; font-weight: 600; }
-main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
-h1 small { font-size: 14px; background: #1f3a5f; color: #fff; padding: 2px 8px; border-radius: 4px; vertical-align: middle; }
-table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 16px; }
-th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e3e6ea; }
-input, select { padding: 6px; border: 1px solid #b9c0c9; border-radius: 4px; }
-input[type=number] { width: 70px; }
-label { display: inline-block; min-width: 120px; }
-td label { min-width: 0; }
-button { background: #1f3a5f; color: #fff; border: 0; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
-:focus-visible { outline: 3px solid #e8a317; outline-offset: 2px; }
-.note { color: #555; font-size: 14px; }
-.error { background: #fde8e8; color: #8a1c1c; padding: 10px 12px; border-radius: 4px; }
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  color: #222;
+  background: #f6f7f9;
+}
+header {
+  background: #1f3a5f;
+  padding: 12px 24px;
+}
+header a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 16px;
+  font-weight: 600;
+}
+main {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+h1 small {
+  font-size: 14px;
+  background: #1f3a5f;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-bottom: 16px;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e3e6ea;
+}
+input,
+select {
+  padding: 6px;
+  border: 1px solid #b9c0c9;
+  border-radius: 4px;
+}
+input[type="number"] {
+  width: 70px;
+}
+label {
+  display: inline-block;
+  min-width: 120px;
+}
+td label {
+  min-width: 0;
+}
+button {
+  background: #1f3a5f;
+  color: #fff;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #e8a317;
+  outline-offset: 2px;
+}
+.note {
+  color: #555;
+  font-size: 14px;
+}
+.error {
+  background: #fde8e8;
+  color: #8a1c1c;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
