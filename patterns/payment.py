@@ -2,6 +2,7 @@
 Peran di TokoKu: CheckoutProcess.create_payment_method() diimplementasi CardCheckout/TransferCheckout.
 Alasan: alur bayar tetap sama; subclass yang memutuskan objek pembayaran yang dipakai.
 """
+
 from abc import ABC, abstractmethod
 
 
@@ -26,7 +27,11 @@ class CheckoutProcess(ABC):
 
 class CardCheckout(CheckoutProcess):
     def create_payment_method(self):
-        from patterns.gateway import ExternalGateway, GatewayAdapter  # impor lokal: hindari impor melingkar
+        from patterns.gateway import (  # impor lokal: hindari impor melingkar
+            ExternalGateway,
+            GatewayAdapter,
+        )
+
         return GatewayAdapter(ExternalGateway())
 
 

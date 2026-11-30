@@ -2,6 +2,7 @@
 Peran di TokoKu: GatewayAdapter membuat ExternalGateway (kode vendor) tampil sebagai PaymentMethod.
 Alasan: antarmuka vendor (sen) berbeda dari milik kita (rupiah) dan tidak boleh diubah.
 """
+
 from patterns.payment import PaymentMethod
 
 

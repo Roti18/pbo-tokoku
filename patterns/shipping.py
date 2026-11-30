@@ -2,6 +2,7 @@
 Peran di TokoKu: RegularShipping dan ExpressShipping menghitung ongkir dengan aturan berbeda.
 Alasan: algoritma ongkir bisa ditukar tanpa mengubah Facade atau Order.
 """
+
 from abc import ABC, abstractmethod
 
 from patterns.config import AppConfig

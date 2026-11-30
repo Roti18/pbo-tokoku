@@ -2,6 +2,7 @@
 Peran di TokoKu: Order.Builder merakit pesanan bertahap dan memvalidasinya di build().
 Alasan: pesanan punya banyak bagian opsional; Builder menjaga objek selalu valid.
 """
+
 from collections import namedtuple
 
 from patterns.state import BaruState

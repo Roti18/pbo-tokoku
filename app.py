@@ -36,7 +36,9 @@ def rupiah(amount):
 def build_order(conn, form):
     """Validasi stok lalu rakit Order dengan Builder."""
     count = conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
-    builder = Order.Builder().id(f"ORD-{count + 1:03d}").customer(form.get("customer", ""))
+    builder = (
+        Order.Builder().id(f"ORD-{count + 1:03d}").customer(form.get("customer", ""))
+    )
     for p in conn.execute("SELECT * FROM products"):
         qty = int(form.get(f"qty_{p['id']}") or 0)
         if qty > p["stock"]:
@@ -50,11 +52,21 @@ def save_order(conn, order, shipping):
     cur = conn.execute(
         "INSERT INTO orders (code, customer, payment_method, shipping_method, subtotal,"
         " shipping_fee, total, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        (order.code, order.customer, order.payment_method, shipping, order.subtotal,
-         order.shipping_fee, order.total, order.status))
+        (
+            order.code,
+            order.customer,
+            order.payment_method,
+            shipping,
+            order.subtotal,
+            order.shipping_fee,
+            order.total,
+            order.status,
+        ),
+    )
     conn.executemany(
         "INSERT INTO order_items (order_id, product_id, name, price, qty) VALUES (?, ?, ?, ?, ?)",
-        [(cur.lastrowid, i.product_id, i.name, i.price, i.qty) for i in order.items])
+        [(cur.lastrowid, i.product_id, i.name, i.price, i.qty) for i in order.items],
+    )
 
 
 @app.get("/")
@@ -71,7 +83,9 @@ def checkout():
         order.payment_method = form["payment"]
         order.add_observer(EmailNotifier(conn))
         order.add_observer(StockUpdater(conn))
-        CheckoutFacade(CHECKOUT[form["payment"]](), SHIPPING[form["shipping"]]()).place_order(order)
+        CheckoutFacade(
+            CHECKOUT[form["payment"]](), SHIPPING[form["shipping"]]()
+        ).place_order(order)
         save_order(conn, order, form["shipping"])
     except ValueError as e:
         conn.rollback()
@@ -94,7 +108,9 @@ def order_detail(code):
     if order is None:
         return "Pesanan tidak ditemukan", 404
     items = conn.execute("SELECT * FROM order_items WHERE order_id = ?", (order["id"],))
-    logs = conn.execute("SELECT * FROM notification_logs WHERE order_code = ? ORDER BY id", (code,))
+    logs = conn.execute(
+        "SELECT * FROM notification_logs WHERE order_code = ? ORDER BY id", (code,)
+    )
     return render_template("order_detail.html", order=order, items=items, logs=logs)
 
 
